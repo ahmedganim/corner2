@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Corner | متجر للعطور الفاخرة</title>
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="app-header fade-in-down">
+        <div class="logo">
+            <h1>CORNER<span>.</span></h1>
+        </div>
+        <div class="header-actions">
+            <a href="https://www.instagram.com/nay_corner95" target="_blank" class="support-icon" title="حسابنا على إنستقرام">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <div class="cart-btn" id="cart-btn-desktop">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="badge" id="badge-desktop">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- واجهة التطبيق الرئيسية -->
+    <main class="app-content fade-in-up">
+        <!-- شريط التصنيفات -->
+        <div class="categories-scroll">
+            <button class="category-pill active">الكل</button>
+            <button class="category-pill">عطور رجالية</button>
+            <button class="category-pill">عطور نسائية</button>
+            <button class="category-pill">عود وبخور</button>
+            <button class="category-pill">عطور حصرية</button>
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div class="products-grid" id="products-grid">
+            <!-- سيتم حقن المنتجات هنا بواسطة جافاسكريبت -->
+        </div>
+    </main>
+
+    <!-- الفوتر (التواصل معنا) -->
+    <footer class="app-footer fade-in-up">
+        <div class="footer-content">
+            <h3>تواصل معنا</h3>
+            <p>تم التطوير بواسطة: <span class="developer-name">المبرمج احمد غانم</span></p>
+            <div class="contact-number" dir="ltr">
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:07725910289">07725910289</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- شريط التنقل السفلي (يظهر في الجوال فقط) -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fa-solid fa-heart"></i>
+            <span>المفضلة</span>
+        </a>
+        <div class="nav-item" id="cart-btn-mobile">
+            <div class="cart-icon-wrapper">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="badge" id="badge-mobile">0</span>
+            </div>
+            <span>السلة</span>
+        </div>
+        <a href="https://www.instagram.com/nay_corner95" target="_blank" class="nav-item">
+            <i class="fa-brands fa-instagram"></i>
+            <span>تواصل معنا</span>
+        </a>
+    </nav>
+
+    <!-- سلة المشتريات الجانبية -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>حقيبة التسوق</h3>
+            <button class="close-btn" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- سيتم إضافة عناصر السلة هنا -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>الإجمالي</span>
+                <span class="total-price" id="total-price">0 $</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckoutModal()">متابعة الدفع <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+    </aside>
+
+    <!-- نافذة عرض الصورة بحجم كامل (Lightbox) -->
+    <div class="lightbox-overlay" id="lightbox-overlay">
+        <button class="close-lightbox" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+        <img src="" alt="صورة مكبرة" id="lightbox-img" class="lightbox-img">
+    </div>
+
+    <!-- نافذة إتمام الطلب (Checkout Modal) -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content">
+            <div class="cart-header" style="padding: 15px 0; margin-bottom: 20px;">
+                <h3 id="modal-title">طريقة الدفع</h3>
+                <button class="close-btn" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="modal-body" id="modal-body">
+                <!-- اختيار طريقة الدفع -->
+                <div id="step-selection">
+                    <button class="checkout-option-btn" onclick="showForm('delivery')">
+                        <i class="fa-solid fa-truck-fast"></i> التوصيل السريع
+                    </button>
+                    <button class="checkout-option-btn" onclick="showForm('card')">
+                        <i class="fa-regular fa-credit-card"></i> الدفع على البطاقة
+                    </button>
+                </div>
+
+                <!-- نموذج التوصيل السريع -->
+                <form id="form-delivery" class="checkout-form" style="display:none;" onsubmit="submitOrder(event)">
+                    <input type="text" placeholder="اسم الزبون" required class="input-field">
+                    <input type="text" placeholder="المحافظة" required class="input-field">
+                    <input type="text" placeholder="المنطقة" required class="input-field">
+                    <input type="text" placeholder="أقرب نقطة دالة" required class="input-field">
+                    <input type="tel" placeholder="رقم الهاتف" required class="input-field">
+                    <button type="submit" class="submit-btn">تأكيد الحجز</button>
+                </form>
+
+                <!-- نموذج الدفع بالبطاقة -->
+                <form id="form-card" class="checkout-form" style="display:none;" onsubmit="submitOrder(event)">
+                    <input type="text" placeholder="الاسم على البطاقة" required class="input-field">
+                    <input type="text" placeholder="رقم البطاقة (تجريبي)" required class="input-field">
+                    <div class="input-row">
+                        <input type="text" placeholder="MM/YY" required class="input-field">
+                        <input type="text" placeholder="CVV" required class="input-field">
+                    </div>
+                    <button type="submit" class="submit-btn">دفع وتأكيد</button>
+                </form>
+
+                <!-- رسالة النجاح -->
+                <div id="success-message" style="display:none; text-align:center; padding: 20px 0;">
+                    <i class="fa-solid fa-circle-check" style="font-size: 60px; color: var(--gold); margin-bottom: 20px;"></i>
+                    <h2 style="color: var(--text-main); font-size: 22px;">تم الحجز، شكراً لاختياركم Corner</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل العطر (Product Details Modal) -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content product-modal-content">
+            <button class="close-btn modal-close-top" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+            <!-- عند النقر على هذه الصورة تفتح مكبرة أيضاً -->
+            <img src="" alt="" id="detail-img" class="detail-img" onclick="openLightbox(this.src)">
+            <h3 id="detail-title" class="detail-title"></h3>
+            <p id="detail-price" class="detail-price"></p>
+            <div class="detail-desc-box">
+                <p id="detail-desc" class="detail-desc"></p>
+            </div>
+            <button id="detail-add-btn" class="checkout-btn" style="margin-top: 15px;">
+                أضف للسلة <i class="fa-solid fa-cart-plus"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- نظام الإشعارات (Toast) -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
